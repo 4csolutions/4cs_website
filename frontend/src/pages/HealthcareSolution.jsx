@@ -12,7 +12,6 @@ import {
   FileCheck2,
   FlaskConical,
   HeartPulse,
-  Layers,
   Pill,
   Quote,
   ReceiptIndianRupee,
@@ -38,17 +37,14 @@ const HEALTHCARE_MODULES = [
     icon: HeartPulse,
     title: 'OPD, Consultations & Patient EHR',
     subtitle: 'Complete outpatient lifecycle from registration to longitudinal medical records.',
-    marleyFeatures: [
+    features: [
       'Patient Registry with UHID, demographics, relations & longitudinal Patient History',
+      'Indian geographic hierarchy (District, Taluk, Village) on Patient & Address records',
       'Practitioner Schedules, Availability, Appointment Booking & Fee Validity rules',
-      'Patient Encounters, Vital Signs, Clinical Notes, Symptoms & Diagnoses',
+      'Standardized OPD, IPD & Cross Consultation appointment types and Dosage Time masters',
+      'Patient Encounters, Vital Signs (including SPO2 %), automated DOB/age calculation, Clinical Notes, Symptoms & Diagnoses',
       'Allergies, Medication Interactions, Class Interactions & Alert Logging',
       'Treatment Plan Templates & Patient Treatment Counselling workflows',
-    ],
-    fourCsFeatures: [
-      'SPO2 (%) vital sign tracking and automated DOB / age calculation',
-      'Indian geographic hierarchy (District, Taluk, Village) on Patient & Address records',
-      'Standardized Dosage Time, OPD / IPD / Cross Consultation appointment types',
       'Patient Feedback Forms, Patient SMS Settings & MedASR voice dictation setup',
     ],
   },
@@ -58,17 +54,14 @@ const HEALTHCARE_MODULES = [
     icon: BedDouble,
     title: 'Inpatient Care (IPD), Nursing & Ward ADT',
     subtitle: 'Real-time bed management, inpatient medication administration, and nursing workflows.',
-    marleyFeatures: [
+    features: [
       'Inpatient Records managing Admission, Bed Transfers & Discharge scheduling',
+      'Real-Time Bed Occupancy Status board (Occupied, Vacant, Cleaning & Occupancy %)',
       'Healthcare Service Units, Ward Hierarchies & Service Unit Types',
       'Inpatient Medication Orders, Medication Entries & Administration tracking',
       'Nursing Care Plans, Nursing Tasks, Checklists, Intake/Output & Shift Handovers',
-      'Structured Discharge Summaries linked to encounters, procedures & medications',
-    ],
-    fourCsFeatures: [
-      'Real-Time Bed Occupancy Status board (Occupied, Vacant, Cleaning & Occupancy %)',
       'Custom IP Services billing (ICU monitoring, ventilator support, RMO rounds, nursing)',
-      'Reusable Discharge Summary Templates with structured Discharge Medications',
+      'Structured Discharge Summaries & reusable Discharge Summary Templates with Discharge Medications',
       'Automatic Patient deceased-status synchronization on death discharge submission',
     ],
   },
@@ -78,18 +71,15 @@ const HEALTHCARE_MODULES = [
     icon: ReceiptIndianRupee,
     title: 'Inpatient Billing Console & Revenue Cycle',
     subtitle: 'Zero-leakage hospital billing with live accrual visibility and cashier controls.',
-    marleyFeatures: [
-      'Automated healthcare service invoicing linked directly to ERPNext Sales Invoices',
-      'Healthcare Payment Records, Practitioner billing & service-unit rent generation',
-      'Real-time posting to ERPNext General Ledger, Cost Centers & Accounts Receivable',
-    ],
-    fourCsFeatures: [
+    features: [
       'Dual-persona Inpatient Billing Console (Management KPIs + Billing Manager Drill-Down)',
       '10-stream live unbilled accrual engine with unallocated advances & net exposure alerts',
       'Chronological Daily Billing Audit Matrix & Item-Group Wise Charges accordion',
-      'Hospital Health Cards with automated item-level discounts & scheduled expiry tracking',
       'Tentative Inpatient Bill, Consolidated Sales Invoice & User Payment Collection (with denomination breakdown)',
+      'Hospital Health Cards with automated item-level discounts & scheduled expiry tracking',
       'Referral & Referral Category tracking plus Practitioner Consultation Charge slabs',
+      'Automated healthcare service invoicing, Practitioner billing & service-unit rent generation',
+      'Real-time posting to General Ledger, Cost Centers & Accounts Receivable',
     ],
   },
   {
@@ -98,18 +88,15 @@ const HEALTHCARE_MODULES = [
     icon: Stethoscope,
     title: 'Operating Theatre (OT) & Surgical Suite',
     subtitle: 'Precision surgical milestone tracking, OT ADT sync, specimens, and consumables.',
-    marleyFeatures: [
-      'Clinical Procedure Templates, Procedure Prescriptions & Clinical Procedures',
-      'Pre-operative Procedure Safety Questions & standard consumable stock issue',
-      'Integrated procedure billing into Patient Invoices & Clinical History',
-    ],
-    fourCsFeatures: [
+    features: [
       'Operation Theater Management 24-hour suite schedule & OT occupancy tracking',
+      'Clinical Procedure Templates, Procedure Prescriptions & Pre-operative Safety Checklists',
       '5-stage surgical milestones (Wheel-in, Anesthesia, Incision, Closure, Wheel-out) with auto duration metrics',
       'Automatic OT room ADT transfer & separate hourly/daily OT facility billing',
       'On-Table Additional Surgeries & Extended Surgical Team recording on submitted procedures',
       'Intra-Operative Specimen barcoding routed directly to Pathology Observation orders',
       'Dual consumables strategy: Internal Stock Issue or Attender Replacement reconciliation',
+      'Integrated procedure billing directly into Patient Invoices & Clinical History',
     ],
   },
   {
@@ -118,18 +105,15 @@ const HEALTHCARE_MODULES = [
     icon: FlaskConical,
     title: 'Diagnostics, Laboratory & Outsourced TAT',
     subtitle: 'In-house pathology, radiology, multi-supplier outsourcing, and automated payables.',
-    marleyFeatures: [
+    features: [
       'Observations, Observation Templates, Reference Ranges & Grouped Lab Panels',
-      'Sample Collection, Specimen tracking, Diagnostic Reports & Approval workflows',
       'Normal, Descriptive, Organism & Antibiotic Sensitivity lab test templates',
-      'Service Requests & clinical codification (SNOMED, LOINC, ICD Code Systems)',
-    ],
-    fourCsFeatures: [
+      'Interactive Sample Collection dispatch modal with grouped panel collection guards & Specimen tracking',
+      'Diagnostic Reports, Approval workflows, Diagnostic Macros, Descriptive Result Templates & Merged Lab Test print format',
       'Multi-Supplier Outsourced Observations matrix (supplier rates, TAT & preferred lab)',
-      'Interactive Sample Collection dispatch modal with grouped panel collection guards',
       'Automated Supplier Purchase Invoice creation upon Diagnostic Report approval',
       'Observation Turnaround Time (TAT), Outsourced Analytics, Observation Analytics & Investigation Chart reports',
-      'Diagnostic Macros, Descriptive Result Templates & Merged Lab Test print format',
+      'Service Requests & clinical codification (SNOMED, LOINC, ICD Code Systems)',
     ],
   },
   {
@@ -138,16 +122,14 @@ const HEALTHCARE_MODULES = [
     icon: Ambulance,
     title: 'Emergency Care, Triage & Rehabilitation',
     subtitle: 'Rapid casualty intake, acuity triage, assessments, and structured therapy programs.',
-    marleyFeatures: [
+    features: [
       'Emergency Records & Emergency Occupancy management for casualty bays',
+      'Casualty & Emergency bays unified inside the live Bed Occupancy Status board',
       'Configurable Triage Levels for acuity-based prioritization',
+      'Direct seamless transition from Emergency intake to Inpatient admission & billing',
       'Patient Assessment Templates, Assessment Parameters & Patient Assessment Sheets',
       'Therapy Types, Therapy Plan Templates, Therapy Plans & Therapy Sessions',
       'Exercise Libraries, Difficulty Levels & guided patient rehabilitation tracking',
-    ],
-    fourCsFeatures: [
-      'Casualty & Emergency bays unified inside the live Bed Occupancy Status board',
-      'Direct seamless transition from Emergency intake to Inpatient admission & billing',
     ],
   },
   {
@@ -156,15 +138,13 @@ const HEALTHCARE_MODULES = [
     icon: ShieldPlus,
     title: 'Health Insurance, TPA & ABDM Readiness',
     subtitle: 'Payer eligibility, claim lifecycles, TPA coordination, and India digital health.',
-    marleyFeatures: [
+    features: [
       'Insurance Payors, Payor Contracts & Payor Eligibility Plans',
+      'Dedicated Health Insurance & Insurance TPA masters linked to patient admissions',
       'Patient Insurance Policies, Coverage verification & Item Insurance Eligibility',
+      'TPA/payer-aware price lists and inpatient billing reconciliation in the Billing Console',
       'Insurance Claims & Insurance Claim Coverage tracking against billed services',
       'ABDM Settings & ABDM Requests for Ayushman Bharat Digital Mission integration',
-    ],
-    fourCsFeatures: [
-      'Dedicated Health Insurance & Insurance TPA masters linked to patient admissions',
-      'TPA/payer-aware price lists and inpatient billing reconciliation in the Billing Console',
     ],
   },
   {
@@ -173,14 +153,12 @@ const HEALTHCARE_MODULES = [
     icon: FileCheck2,
     title: 'Statutory & Medico-Legal Documentation',
     subtitle: 'Hospital compliance forms built natively into the patient record lifecycle.',
-    marleyFeatures: [
-      'Complete audit trail, version history & role-based document permissions via Frappe',
-    ],
-    fourCsFeatures: [
+    features: [
       'Birth Certificate workflow with standardized printable hospital format',
       'Death Certificate workflow linked to Discharge Summary & patient deceased status',
       'MLC Form (Medico-Legal Case) recording for emergency & police-intimation cases',
       'DAMA Form (Discharge Against Medical Advice) documentation & sign-off tracking',
+      'Complete audit trail, version history & role-based document permissions',
     ],
   },
   {
@@ -189,14 +167,12 @@ const HEALTHCARE_MODULES = [
     icon: Pill,
     title: 'Pharmacy, Inventory & Hospital Supply Chain',
     subtitle: 'End-to-end drug dispensing, batch/expiry control, purchasing, and ward indents.',
-    marleyFeatures: [
-      'Medications, Medication Classes, Ingredients, Dosage Forms & Linked ERPNext Items',
+    features: [
+      'Medications, Medication Classes, Ingredients, Dosage Forms & Linked Inventory Items',
+      'Medication GST HSN, Tax Rate, UOM, Batch & Expiry synchronization with Items',
       'Multi-store medical inventory, Batch & Expiry tracking, Reorder levels & Purchasing',
       'Dedicated Pharmacy POS counter integration with live stock ledger deduction',
-    ],
-    fourCsFeatures: [
       'Automated Free-Quantity Stock Entry generation on Purchase Invoices & Receipts',
-      'Medication GST HSN, Tax Rate, UOM, Batch & Expiry synchronization with Items',
       'Auto Set Batch Price & Batch Validation server controls to prevent billing errors',
       'Hospital Indents for structured ward, OT, and laboratory consumable requisitions',
     ],
@@ -206,53 +182,14 @@ const HEALTHCARE_MODULES = [
     category: 'ops',
     icon: Users,
     title: '24/7 Hospital HR, Shift Attendance & Core ERP',
-    subtitle: 'Clinical shift automation combined with complete ERPNext finance and operations.',
-    marleyFeatures: [
-      'Full ERPNext Accounting (Multi-Company GL, P&L, Balance Sheet, Cost Centers)',
-      'Frappe India Compliance for GST, e-Invoicing, e-Way Bills & statutory returns',
-      'Frappe HRMS for Employee Lifecycle, Payroll, Leave, Expenses & Recruitment',
-      'ERPNext Asset Management & Preventive Maintenance for biomedical equipment',
-    ],
-    fourCsFeatures: [
+    subtitle: 'Clinical shift automation combined with complete hospital finance and operations.',
+    features: [
       'Dynamic Hospital Shift Resolver automatically matching 24/7 rotating clinical check-ins',
       'Shift Type Department mapping for nursing, lab, pharmacy & doctor rosters',
-      'Monthly Attendance Sheet 4CS tailored for multi-shift hospital payroll accuracy',
-    ],
-  },
-];
-
-const STACK_LAYERS = [
-  {
-    badge: 'Layer 3 — Custom Hospital Extensions',
-    name: '4CS Healthcare (healthcare_4cs)',
-    accent: true,
-    items: [
-      'Inpatient Billing Console & Daily Audit',
-      'Live Bed Occupancy & OT Milestones',
-      'Outsourced Lab TAT & Auto-Payables',
-      'Statutory Forms (Birth, Death, MLC, DAMA)',
-      'Health Cards, Free-Qty Pharmacy & 24/7 Shifts',
-    ],
-  },
-  {
-    badge: 'Layer 2 — Clinical EHR Foundation',
-    name: 'Marley Healthcare (Frappe Health)',
-    accent: false,
-    items: [
-      'OPD, IPD, Emergency & Triage Workflows',
-      'Nursing Care Plans, Vitals & Clinical Notes',
-      'Lab, Observations, Therapy & Rehabilitation',
-      'Insurance Claims, Payors & ABDM Support',
-    ],
-  },
-  {
-    badge: 'Layer 1 — Enterprise ERP Core',
-    name: 'ERPNext, HRMS & India Compliance (v16)',
-    accent: false,
-    items: [
-      'Multi-Company Accounting & GST Compliance',
-      'Pharmacy Inventory, Batches & Purchasing',
-      'HR, Payroll, Assets & Role-Based Security',
+      'Monthly Attendance Sheet tailored for multi-shift hospital payroll accuracy',
+      'Employee Lifecycle, Payroll, Leave Management, Expense Claims & Recruitment',
+      'Multi-Company Accounting (GL, P&L, Balance Sheet, Cost Centers) & India GST Compliance (e-Invoicing, e-Way Bills)',
+      'Biomedical Asset Management & Preventive Maintenance schedules',
     ],
   },
 ];
@@ -296,7 +233,7 @@ export default function HealthcareSolution() {
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
     description:
-      'Complete Hospital, Clinic, Diagnostics & Pharmacy ERP combining Marley Healthcare, ERPNext v16, and 4CS Healthcare custom hospital modules.',
+      '4CS Healthcare is a complete Hospital, Clinic, Diagnostics & Pharmacy Management product built on top of ERPNext, covering OPD, IPD, OT, Laboratory, Inpatient Billing, Insurance, Statutory Compliance, Pharmacy, HR, and Accounting.',
     url: 'https://4csolutions.in/solutions/healthcare',
     publisher: {
       '@type': 'Organization',
@@ -312,14 +249,14 @@ export default function HealthcareSolution() {
   return (
     <div className="healthcare-solution-page">
       <SEO
-        title="4CS Healthcare — Hospital & Clinic ERP Built on ERPNext & Marley"
-        description="Complete open-source Hospital Management & ERP combining Marley Healthcare and 4CS Healthcare extensions: OPD/IPD EHR, Inpatient Billing Console, Live Bed Occupancy, OT Management, Outsourced Lab TAT, Pharmacy, Statutory Forms & 24/7 Clinical Shifts."
-        keywords="4CS Healthcare, Marley Healthcare, ERPNext Healthcare, hospital management system India, inpatient billing console, OT management, open source HMS, Frappe healthcare"
+        title="4CS Healthcare — Hospital & Clinic ERP Built on Top of ERPNext"
+        description="4CS Healthcare is a comprehensive Hospital Management & Clinical ERP product built on top of ERPNext: OPD/IPD EHR, Inpatient Billing Console, Live Bed Occupancy, OT Management, Outsourced Lab TAT, Pharmacy, Insurance & ABDM, Statutory Forms, and 24/7 Clinical Shifts."
+        keywords="4CS Healthcare, ERPNext Healthcare, hospital management system built on ERPNext, hospital management system India, inpatient billing console, OT management, open source HMS"
         canonicalUrl="https://4csolutions.in/solutions/healthcare"
         schema={healthcareSchema}
       />
 
-      {/* 1. HERO + 3-LAYER ARCHITECTURE STACK */}
+      {/* 1. HERO SECTION */}
       <section
         className="section"
         style={{
@@ -329,94 +266,67 @@ export default function HealthcareSolution() {
         }}
       >
         <div className="container">
-          <div className="hc-hero-grid">
-            <div className="text-left flex flex-column gap-4">
-              <div className="flex align-center gap-2 wrap">
-                <span className="hc-pill">
-                  <HeartPulse size={14} /> Powered by ERPNext &amp; Marley Healthcare
-                </span>
-                <span className="hc-pill-subtle">Frappe v16 Ready</span>
-              </div>
-
-              <h1 className="hc-h1">
-                4CS Healthcare
-                <span className="hc-h1-sub">
-                  Complete Hospital, Clinical &amp; ERP Operations — Without License Lock-In.
-                </span>
-              </h1>
-
-              <p className="hc-lead">
-                We combine the clinical foundation of open-source <strong>Marley Healthcare</strong>{' '}
-                and <strong>ERPNext</strong> with battle-tested <strong>4CS Healthcare</strong>{' '}
-                hospital extensions — giving multi-specialty hospitals and diagnostic centers one
-                unified platform from OPD reception to OT, labs, pharmacy, and audited financials.
-              </p>
-
-              <div className="flex align-center gap-3 wrap mt-1">
-                <Link to="/contact" className="btn btn-primary" style={{ padding: '13px 28px' }}>
-                  Book a Live Demo <ArrowRight size={16} />
-                </Link>
-                <a href="#modules" className="btn btn-secondary" style={{ padding: '13px 24px' }}>
-                  Explore All 10 Modules
-                </a>
-              </div>
-
-              <div className="hc-trust-row">
-                <div className="hc-trust-item">
-                  <ShieldCheck size={16} style={{ color: 'var(--primary)', flexShrink: 0 }} />
-                  <span>Zero per-user license fees</span>
-                </div>
-                <div className="hc-trust-item">
-                  <Clock size={16} style={{ color: 'var(--primary)', flexShrink: 0 }} />
-                  <span>Real-time accruals &amp; TAT</span>
-                </div>
-                <div className="hc-trust-item">
-                  <Building2 size={16} style={{ color: 'var(--primary)', flexShrink: 0 }} />
-                  <span>On-premise or private cloud</span>
-                </div>
-              </div>
+          <div className="hc-hero-centered">
+            <div className="flex align-center justify-center gap-2 wrap">
+              <span className="hc-pill">
+                <HeartPulse size={14} /> Built on Top of ERPNext
+              </span>
+              <span className="hc-pill-subtle">Complete Hospital &amp; Clinic ERP</span>
             </div>
 
-            {/* 3-Layer Stack Diagram */}
-            <div className="hc-stack-panel">
-              <div className="hc-stack-header">
-                <Layers size={18} style={{ color: 'var(--primary)' }} />
-                <span>Unified 3-Layer Architecture</span>
+            <h1 className="hc-h1">
+              4CS Healthcare
+              <span className="hc-h1-sub">
+                Complete Hospital, Clinical &amp; ERP Operations Built on Top of ERPNext.
+              </span>
+            </h1>
+
+            <p className="hc-lead">
+              <strong>4CS Healthcare</strong> is a purpose-built hospital and clinic management
+              product built on top of <strong>ERPNext</strong> — uniting OPD reception, inpatient
+              wards, operating theatres, laboratories, pharmacy, insurance, statutory compliance,
+              24/7 clinical HR, and audited financials on a single platform with zero per-user
+              license lock-in.
+            </p>
+
+            <div className="flex align-center justify-center gap-3 wrap mt-1">
+              <Link to="/contact" className="btn btn-primary" style={{ padding: '13px 28px' }}>
+                Book a Live Demo <ArrowRight size={16} />
+              </Link>
+              <a href="#modules" className="btn btn-secondary" style={{ padding: '13px 24px' }}>
+                Explore All 10 Modules
+              </a>
+            </div>
+
+            <div className="hc-trust-row">
+              <div className="hc-trust-item">
+                <ShieldCheck size={16} style={{ color: 'var(--primary)', flexShrink: 0 }} />
+                <span>Zero per-user license fees</span>
               </div>
-              <div className="hc-stack-layers">
-                {STACK_LAYERS.map((layer) => (
-                  <div
-                    key={layer.name}
-                    className={`hc-stack-card ${layer.accent ? 'is-accent' : ''}`}
-                  >
-                    <span className="hc-stack-badge">{layer.badge}</span>
-                    <h3 className="hc-stack-title">{layer.name}</h3>
-                    <div className="hc-stack-tags">
-                      {layer.items.map((item) => (
-                        <span key={item} className="hc-stack-tag">
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
+              <div className="hc-trust-item">
+                <Clock size={16} style={{ color: 'var(--primary)', flexShrink: 0 }} />
+                <span>Real-time accruals &amp; TAT</span>
+              </div>
+              <div className="hc-trust-item">
+                <Building2 size={16} style={{ color: 'var(--primary)', flexShrink: 0 }} />
+                <span>On-premise or private cloud</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. COMPLETE MODULES & FEATURES MATRIX (MARLEY + 4CS HEALTHCARE) */}
+      {/* 2. COMPLETE MODULES & FEATURES DIRECTORY */}
       <section id="modules" className="section" style={{ padding: '88px 0' }}>
         <div className="container">
           <div className="text-center" style={{ maxWidth: '760px', margin: '0 auto 36px auto' }}>
             <span className="hc-pill" style={{ marginBottom: '14px' }}>
               Complete Module Directory
             </span>
-            <h2 className="hc-h2">Marley Healthcare Core + 4CS Healthcare Extensions</h2>
+            <h2 className="hc-h2">Comprehensive Module-Wise Features</h2>
             <p className="hc-section-sub">
-              Every module below shows what comes out of the box with Marley Healthcare &amp;
-              ERPNext alongside the production hospital workflows added by 4CS Healthcare.
+              Explore every clinical, billing, operational, and administrative workflow included in
+              4CS Healthcare — built on top of ERPNext for end-to-end hospital operations.
             </p>
           </div>
 
@@ -455,37 +365,17 @@ export default function HealthcareSolution() {
                     </div>
                   </div>
 
-                  <div className="hc-feature-columns">
-                    <div className="hc-feature-group">
-                      <span className="hc-group-label is-marley">Marley &amp; ERPNext Core</span>
-                      <ul className="hc-feature-list">
-                        {mod.marleyFeatures.map((feat, idx) => (
-                          <li key={idx} className="hc-feature-item">
-                            <CheckCircle2
-                              size={15}
-                              style={{ color: 'var(--text-muted)', flexShrink: 0, marginTop: '4px' }}
-                            />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="hc-feature-group is-fourcs-box">
-                      <span className="hc-group-label is-fourcs">4CS Healthcare Additions</span>
-                      <ul className="hc-feature-list">
-                        {mod.fourCsFeatures.map((feat, idx) => (
-                          <li key={idx} className="hc-feature-item">
-                            <CheckCircle2
-                              size={15}
-                              style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '4px' }}
-                            />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
+                  <ul className="hc-feature-grid">
+                    {mod.features.map((feat, idx) => (
+                      <li key={idx} className="hc-feature-item">
+                        <CheckCircle2
+                          size={16}
+                          style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '3px' }}
+                        />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </article>
               );
             })}
@@ -625,7 +515,7 @@ export default function HealthcareSolution() {
             </p>
             <div className="flex justify-center align-center wrap gap-6">
               {logos.map((l) => (
-                <div key={l._id} style={{ opacity: 0.8, padding: '12px' }}>
+                <div key={l._id} style={{ padding: '12px' }}>
                   {l.logoData ? (
                     <img
                       src={`data:${l.logoMimeType || 'image/png'};base64,${l.logoData}`}
@@ -634,7 +524,6 @@ export default function HealthcareSolution() {
                         maxHeight: '36px',
                         maxWidth: '140px',
                         objectFit: 'contain',
-                        filter: 'grayscale(100%) brightness(0.9)',
                       }}
                     />
                   ) : (
@@ -728,8 +617,8 @@ export default function HealthcareSolution() {
               Schedule a Live 4CS Healthcare Walkthrough
             </h2>
             <p className="hc-section-sub" style={{ maxWidth: '600px', marginBottom: '28px' }}>
-              See how Marley Healthcare, ERPNext, and 4CS Healthcare work together for your OPD,
-              IPD, OT, Laboratory, Pharmacy, and Accounting teams.
+              See how 4CS Healthcare — built on top of ERPNext — streamlines operations across your
+              OPD, IPD, OT, Laboratory, Pharmacy, HR, and Accounting teams in one unified system.
             </p>
             <div className="flex justify-center gap-3 wrap">
               <Link to="/contact" className="btn btn-primary" style={{ padding: '14px 32px' }}>
@@ -744,11 +633,14 @@ export default function HealthcareSolution() {
       </section>
 
       <style>{`
-        .hc-hero-grid {
-          display: grid;
-          grid-template-columns: 1.05fr 0.95fr;
-          gap: 48px;
+        .hc-hero-centered {
+          max-width: 820px;
+          margin: 0 auto;
+          text-align: center;
+          display: flex;
+          flex-direction: column;
           align-items: center;
+          gap: 18px;
         }
         .hc-pill {
           display: inline-flex;
@@ -780,6 +672,7 @@ export default function HealthcareSolution() {
           display: flex;
           flex-direction: column;
           gap: 8px;
+          margin: 0;
         }
         .hc-h1-sub {
           font-size: 24px;
@@ -798,7 +691,8 @@ export default function HealthcareSolution() {
           font-size: 16px;
           line-height: 1.7;
           color: var(--text-muted);
-          max-width: 560px;
+          max-width: 680px;
+          margin: 0;
         }
         .hc-section-sub {
           font-size: 16px;
@@ -809,9 +703,12 @@ export default function HealthcareSolution() {
         .hc-trust-row {
           display: flex;
           flex-wrap: wrap;
-          gap: 18px;
-          padding-top: 14px;
+          justify-content: center;
+          gap: 24px;
+          padding-top: 18px;
+          margin-top: 6px;
           border-top: 1px solid var(--border);
+          width: 100%;
         }
         .hc-trust-item {
           display: inline-flex;
@@ -820,72 +717,6 @@ export default function HealthcareSolution() {
           font-size: 14px;
           font-weight: 500;
           color: var(--text-main);
-        }
-        .hc-stack-panel {
-          background-color: var(--bg-card);
-          border: 1px solid var(--border);
-          border-radius: var(--radius-lg);
-          padding: 24px;
-          box-shadow: var(--shadow-md);
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-          text-align: left;
-        }
-        .hc-stack-header {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          font-size: 14px;
-          font-weight: 700;
-          color: var(--text-main);
-          padding-bottom: 12px;
-          border-bottom: 1px solid var(--border);
-        }
-        .hc-stack-layers {
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-        }
-        .hc-stack-card {
-          padding: 16px;
-          border-radius: var(--radius-md);
-          background-color: var(--bg-app);
-          border: 1px solid var(--border);
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-        }
-        .hc-stack-card.is-accent {
-          border-color: var(--primary);
-          background: linear-gradient(135deg, var(--primary-glow) 0%, var(--bg-app) 100%);
-        }
-        .hc-stack-badge {
-          font-size: 11px;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          color: var(--primary);
-        }
-        .hc-stack-title {
-          font-size: 16px;
-          font-weight: 700;
-          color: var(--text-main);
-          margin: 0;
-        }
-        .hc-stack-tags {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 6px;
-        }
-        .hc-stack-tag {
-          font-size: 12px;
-          padding: 4px 10px;
-          border-radius: 6px;
-          background-color: var(--bg-card);
-          border: 1px solid var(--border);
-          color: var(--text-muted);
-          font-weight: 500;
         }
         .hc-tabs {
           display: flex;
@@ -959,48 +790,13 @@ export default function HealthcareSolution() {
           color: var(--text-muted);
           margin: 0;
         }
-        .hc-feature-columns {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 20px;
-        }
-        .hc-feature-group {
-          padding: 18px 20px;
-          border-radius: var(--radius-md);
-          background-color: var(--bg-app);
-          border: 1px solid var(--border);
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-        }
-        .hc-feature-group.is-fourcs-box {
-          border-color: hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.35);
-          background-color: hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.04);
-        }
-        .hc-group-label {
-          display: inline-block;
-          width: fit-content;
-          font-size: 11px;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          padding: 4px 10px;
-          border-radius: 6px;
-        }
-        .hc-group-label.is-marley {
-          background-color: var(--bg-card);
-          border: 1px solid var(--border);
-          color: var(--text-muted);
-        }
-        .hc-group-label.is-fourcs {
-          background-color: var(--primary-glow);
-          color: var(--primary);
-        }
-        .hc-feature-list {
+        .hc-feature-grid {
           list-style: none;
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
+          padding: 0;
+          margin: 0;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px 28px;
         }
         .hc-feature-item {
           display: flex;
@@ -1035,15 +831,6 @@ export default function HealthcareSolution() {
           background-color: var(--bg-card);
           border: 1px solid var(--border);
         }
-        @media (max-width: 1024px) {
-          .hc-hero-grid {
-            grid-template-columns: 1fr;
-            gap: 32px;
-          }
-          .hc-feature-columns {
-            grid-template-columns: 1fr;
-          }
-        }
         @media (max-width: 768px) {
           .hc-h1 {
             font-size: 34px;
@@ -1056,6 +843,9 @@ export default function HealthcareSolution() {
           }
           .hc-module-card {
             padding: 20px;
+          }
+          .hc-feature-grid {
+            grid-template-columns: 1fr;
           }
         }
       `}</style>

@@ -299,14 +299,11 @@ img {
   height: 48px;
   width: 120px;
   object-fit: contain;
-  filter: grayscale(100%);
-  opacity: 0.6;
-  transition: filter var(--transition-fast), opacity var(--transition-fast);
+  transition: transform var(--transition-fast);
 }
 
 .ticker-item:hover img {
-  filter: grayscale(0%);
-  opacity: 1;
+  transform: scale(1.05);
 }
 
 /* Keyframes Animations */

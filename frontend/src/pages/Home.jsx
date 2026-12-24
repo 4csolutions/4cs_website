@@ -126,7 +126,7 @@ export default function Home() {
                     <img
                       src={`data:${logo.logoMimeType || 'image/png'};base64,${logo.logoData}`}
                       alt={logo.clientName}
-                      style={{ height: '32px', maxWidth: '120px', objectFit: 'contain', filter: 'grayscale(0.3)', opacity: 0.85 }}
+                      style={{ height: '32px', maxWidth: '120px', objectFit: 'contain' }}
                     />
                     <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 600, letterSpacing: '0.03em' }}>
                       {logo.clientName}

@@ -267,12 +267,12 @@ export default function SolutionDetail() {
             </p>
             <div className="flex justify-center align-center wrap gap-6">
               {logos.map(l => (
-                <div key={l._id} style={{ opacity: 0.75, transition: 'opacity 0.2s', padding: '12px' }}>
+                <div key={l._id} style={{ padding: '12px' }}>
                   {l.logoData ? (
                     <img 
                       src={`data:${l.logoMimeType || 'image/png'};base64,${l.logoData}`} 
                       alt={l.clientName} 
-                      style={{ maxHeight: '36px', maxWidth: '140px', objectFit: 'contain', filter: 'grayscale(100%) brightness(0.9)' }} 
+                      style={{ maxHeight: '36px', maxWidth: '140px', objectFit: 'contain' }} 
                     />
                   ) : (
                     <span style={{ fontWeight: 700, fontSize: '16px', color: 'var(--text-muted)' }}>{l.clientName}</span>
