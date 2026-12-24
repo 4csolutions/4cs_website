@@ -8,6 +8,7 @@ import WhyERPNext from './pages/WhyERPNext';
 import AboutServices from './pages/AboutServices';
 import Solutions from './pages/Solutions';
 import SolutionDetail from './pages/SolutionDetail';
+import HealthcareSolution from './pages/HealthcareSolution';
 import BlogList from './pages/BlogList';
 import BlogPost from './pages/BlogPost';
 import Contact from './pages/Contact';
@@ -204,6 +205,7 @@ function ScrollToTop() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/solutions" element={<Solutions />} />
+            <Route path="/solutions/healthcare" element={<HealthcareSolution />} />
             <Route path="/solutions/:slug" element={<SolutionDetail />} />
             {/* Backward compatibility redirects for legacy /industries links */}
             <Route path="/industries" element={<Navigate to="/solutions" replace />} />
@@ -395,7 +397,7 @@ function WhatsAppChat() {
   const phoneNumber = "919886579707";
 
   const options = [
-    { label: "🏥 Healthcare HIS Suite", text: "Hi, I would like to discuss a demo of your ERPNext Healthcare and 4CS custom hospital extension." },
+    { label: "🏥 4CS Healthcare Suite", text: "Hi, I would like to discuss a demo of 4CS Healthcare built on ERPNext and Marley Healthcare." },
     { label: "🚚 Fleet VMS & Logistics", text: "Hi, I'd like to learn more about VMS, Tyre Rotation tracking, and Driver Settlements." },
     { label: "⚖️ CaseCentral Legal Suite", text: "Hi, I am interested in CaseCentral legal practice matter and timesheet tracking." },
     { label: "🏗️ Project BOQ Controls", text: "Hi, I'd like to discuss project BOQ budgets and cash flow mapping on ERPNext." }
