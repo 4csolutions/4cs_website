@@ -2,6 +2,12 @@ import express from 'express';
 import nodemailer from 'nodemailer';
 import ContactMessage from '../models/ContactMessage.js';
 import { authenticateAdmin } from './auth.js';
+import {
+  checkRateLimit,
+  getClientIp,
+  verifyTurnstileToken,
+  escapeHtml,
+} from '../lib/rateLimit.js';
 
 const router = express.Router();
 
@@ -9,47 +15,32 @@ const router = express.Router();
 // ANTI-SPAM DEFENSE LAYER
 // -------------------------------------------------------------
 
-// 1. In-Memory IP Rate Limiter (Max 5 submissions per 15 minutes per IP)
-const rateLimitMap = new Map();
-const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
-const MAX_SUBMISSIONS_PER_WINDOW = 3;
-
 function contactRateLimiter(req, res, next) {
-  const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket.remoteAddress || 'unknown';
-  const now = Date.now();
-  const record = rateLimitMap.get(ip);
+  const ip = getClientIp(req);
+  const rate = checkRateLimit({
+    key: `contact-submit:${ip}`,
+    limit: 5,
+    windowMs: 15 * 60 * 1000,
+  });
 
-  if (record) {
-    if (now - record.startTime > RATE_LIMIT_WINDOW_MS) {
-      rateLimitMap.set(ip, { count: 1, startTime: now });
-    } else if (record.count >= MAX_SUBMISSIONS_PER_WINDOW) {
-      console.warn(`[Anti-Spam] Rate limit exceeded for IP: ${ip}`);
-      return res.status(429).json({ 
-        error: 'Too many submissions received from your connection. Please wait a few minutes before trying again.' 
-      });
-    } else {
-      record.count++;
-    }
-  } else {
-    rateLimitMap.set(ip, { count: 1, startTime: now });
-  }
-
-  // Periodic cleanup if map grows
-  if (rateLimitMap.size > 1000) {
-    for (const [key, val] of rateLimitMap.entries()) {
-      if (now - val.startTime > RATE_LIMIT_WINDOW_MS) {
-        rateLimitMap.delete(key);
-      }
-    }
+  if (!rate.allowed) {
+    console.warn(`[Anti-Spam] Rate limit exceeded for IP: ${ip}`);
+    res.set('Retry-After', String(rate.retryAfterSec));
+    return res.status(429).json({
+      error: 'Too many inquiries submitted. Please try again in a few minutes.',
+    });
   }
 
   next();
 }
 
-// 2. Bot Gibberish & Heuristic Detection Helper
-function isSpamSubmission({ name, email, message, website_url, _t }) {
+// Bot Gibberish & Heuristic Detection Helper
+function isSpamSubmission({ name, email, message, website, website_url, _t }) {
   // A. Honeypot check: Non-empty hidden field filled by bot scrapers
-  if (website_url && website_url.trim().length > 0) {
+  if (
+    (website && String(website).trim().length > 0) ||
+    (website_url && String(website_url).trim().length > 0)
+  ) {
     return { isSpam: true, reason: 'Honeypot field triggered' };
   }
 
@@ -108,32 +99,45 @@ function isSpamSubmission({ name, email, message, website_url, _t }) {
 // POST new inquiry (Public Contact Form with Anti-Spam Protection)
 router.post('/', contactRateLimiter, async (req, res) => {
   try {
-    const { name, email, phone, subject, message, website_url, _t } = req.body;
-    if (!name || !email || !message) {
-      return res.status(400).json({ error: 'Name, email, and message are required' });
-    }
+    const ip = getClientIp(req);
+    const { name, email, phone, subject, message, website, website_url, turnstileToken, _t } = req.body;
 
-    // Run Anti-Spam filters
-    const spamCheck = isSpamSubmission({ name, email, message, website_url, _t });
+    // Run Anti-Spam filters before validation so bots get silent success
+    const spamCheck = isSpamSubmission({ name, email, message, website, website_url, _t });
     if (spamCheck.isSpam) {
-      console.warn(`[Anti-Spam Filter] Blocked contact bot: ${spamCheck.reason} from IP: ${req.ip}`);
-      // Silently return success to the bot to avoid retry attacks
+      console.warn(`[Anti-Spam Filter] Blocked contact bot: ${spamCheck.reason} from IP: ${ip}`);
       return res.status(200).json({
+        success: true,
         message: 'Thank you! Your message has been sent successfully. We will get back to you shortly.',
         data: { _id: 'filtered' }
       });
     }
 
+    const captcha = await verifyTurnstileToken(turnstileToken, ip);
+    if (!captcha.success) {
+      return res.status(400).json({ error: captcha.error });
+    }
+
+    if (!name || !email || !message) {
+      return res.status(400).json({ error: 'Name, email, and message are required' });
+    }
+
+    const cleanName = String(name).trim().slice(0, 200);
+    const cleanEmail = String(email).trim().slice(0, 200);
+    const cleanPhone = String(phone || '').trim().slice(0, 60);
+    const cleanSubject = String(subject || 'General Inquiry').trim().slice(0, 200);
+    const cleanMessage = String(message).trim().slice(0, 3000);
+
     // 1. Save Enquiry to MongoDB
     const newMessage = await ContactMessage.create({
-      name,
-      email,
-      phone: phone || '',
-      subject: subject || 'General Inquiry',
-      message
+      name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      subject: cleanSubject,
+      message: cleanMessage
     });
 
-    console.log(`Saved contact form from ${name} (${email}) in database.`);
+    console.log(`Saved contact form from ${cleanName} (${cleanEmail}) in database.`);
 
     // 2. Dispatch Email alert using NodeMailer (resilient setup)
     const smtpHost = process.env.SMTP_HOST;
@@ -147,8 +151,8 @@ router.post('/', contactRateLimiter, async (req, res) => {
         console.log(`Attempting to send email alert via SMTP: ${smtpHost}:${smtpPort}...`);
         const transporter = nodemailer.createTransport({
           host: smtpHost,
-          port: parseInt(smtpPort),
-          secure: parseInt(smtpPort) === 465, // True for 465, false for other ports
+          port: parseInt(smtpPort, 10),
+          secure: parseInt(smtpPort, 10) === 465, // True for 465, false for other ports
           auth: {
             user: smtpUser,
             pass: smtpPass
@@ -158,21 +162,22 @@ router.post('/', contactRateLimiter, async (req, res) => {
         const mailOptions = {
           from: `"4C Solutions Contact Alert" <${smtpUser}>`,
           to: recipientEmail,
-          subject: `New Website Inquiry: ${subject || 'General'}`,
-          text: `You have received a new message from the 4C Solutions website contact form.\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nSubject: ${subject || 'N/A'}\nMessage:\n${message}`,
+          replyTo: cleanEmail,
+          subject: `New Website Inquiry: ${cleanSubject}`,
+          text: `You have received a new message from the 4C Solutions website contact form.\n\nName: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${cleanPhone || 'N/A'}\nSubject: ${cleanSubject}\nMessage:\n${cleanMessage}`,
           html: `
             <div style="font-family: Arial, sans-serif; line-height: 1.6; max-width: 600px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
               <div style="background-color: #12283A; color: white; padding: 20px; text-align: center;">
                 <h2 style="margin: 0; font-size: 20px;">New Enquiry Received</h2>
               </div>
               <div style="padding: 25px; background-color: #fdfdfd;">
-                <p><strong>Name:</strong> ${name}</p>
-                <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-                <p><strong>Phone:</strong> ${phone || 'N/A'}</p>
-                <p><strong>Subject:</strong> ${subject || 'N/A'}</p>
+                <p><strong>Name:</strong> ${escapeHtml(cleanName)}</p>
+                <p><strong>Email:</strong> <a href="mailto:${escapeHtml(cleanEmail)}">${escapeHtml(cleanEmail)}</a></p>
+                <p><strong>Phone:</strong> ${escapeHtml(cleanPhone || 'N/A')}</p>
+                <p><strong>Subject:</strong> ${escapeHtml(cleanSubject)}</p>
                 <hr style="border: 0; border-top: 1px dashed #ddd; margin: 20px 0;" />
                 <p><strong>Message:</strong></p>
-                <p style="background-color: #f5f7f8; padding: 15px; border-radius: 6px; border-left: 4px solid #18d26e; font-style: italic;">"${message}"</p>
+                <p style="background-color: #f5f7f8; padding: 15px; border-radius: 6px; border-left: 4px solid #18d26e; font-style: italic;">"${escapeHtml(cleanMessage).replace(/\n/g, '<br/>')}"</p>
               </div>
               <div style="background-color: #f1f3f5; color: #777; font-size: 11px; text-align: center; padding: 15px;">
                 This alert was generated automatically by the 4C Solutions Website.

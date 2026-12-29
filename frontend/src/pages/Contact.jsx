@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import SEO from '../components/SEO';
+import TurnstileWidget from '../components/TurnstileWidget';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -9,12 +10,17 @@ export default function Contact() {
     phone: '',
     subject: 'ERPNext Setup Demo',
     message: '',
-    website_url: '' // Anti-spam honeypot
+    website: '' // Anti-spam honeypot
   });
   const [formLoadedAt] = useState(() => Date.now());
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [loading, setLoading] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+
+  const handleTurnstileVerify = useCallback((token) => {
+    setTurnstileToken(token);
+  }, []);
 
   const contactSchema = {
     "@context": "https://schema.org",
@@ -54,23 +60,25 @@ export default function Contact() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         ...formData,
+        turnstileToken,
         _t: formLoadedAt
       })
     })
-      .then(res => res.json())
-      .then(data => {
+      .then(async res => ({ ok: res.ok, data: await res.json() }))
+      .then(({ ok, data }) => {
         setLoading(false);
-        if (data.error) {
-          setErrorMsg(data.error);
+        if (!ok || data.error) {
+          setErrorMsg(data.error || 'Failed to send message. Please try again.');
         } else {
           setSuccessMsg('Your inquiry has been successfully transmitted! Our team will contact you shortly.');
+          setTurnstileToken('');
           setFormData({
             name: '',
             email: '',
             phone: '',
             subject: 'ERPNext Setup Demo',
             message: '',
-            website_url: ''
+            website: ''
           });
         }
       })
@@ -188,12 +196,12 @@ export default function Contact() {
                 aria-hidden="true" 
                 tabIndex={-1}
               >
-                <label htmlFor="website_url">Leave this field blank</label>
+                <label htmlFor="contact-website">Leave this field blank</label>
                 <input 
                   type="text" 
-                  id="website_url" 
-                  name="website_url" 
-                  value={formData.website_url || ''} 
+                  id="contact-website" 
+                  name="website" 
+                  value={formData.website || ''} 
                   onChange={handleChange} 
                   tabIndex={-1} 
                   autoComplete="off" 
@@ -232,6 +240,8 @@ export default function Contact() {
                 <label className="form-label">Detailed Message</label>
                 <textarea name="message" value={formData.message} onChange={handleChange} required className="form-control" rows="5" placeholder="Hi, we would like to evaluate ERPNext for our logistics warehouse operations. We want a custom dashboard..." style={{ resize: 'none' }}></textarea>
               </div>
+
+              <TurnstileWidget onVerify={handleTurnstileVerify} />
 
               <button type="submit" disabled={loading} className="btn btn-primary flex align-center justify-center gap-2" style={{ width: '100%', height: '52px' }}>
                 {loading ? (
